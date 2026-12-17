@@ -217,20 +217,19 @@ footer {
 }
 
 .gallery-images {
-    
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+.gallery-images img {
     width: 100%;
     height: 260px;
     object-fit: contain;
     object-position: center;
     background: #f8f8f8;
-    border-radius: 10px;
-
-}
-
-.gallery-images img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
     border-radius: 10px;
 }
 
