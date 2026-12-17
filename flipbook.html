@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tushar Murti Art Gallery | Catalogue</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f1e9;
+    color: #333;
+}
+
+header {
+    background: #5b3020;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+.catalogue {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.catalogue h2 {
+    color: #5b3020;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000018;
+}
+
+.product img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+}
+
+.product h3 {
+    color: #5b3020;
+}
+
+.controls {
+    margin: 25px;
+}
+
+button {
+    background: #5b3020;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    background: #5b3020;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TUSHAR MURTI ART GALLERY</h1>
+    <p>Marble Murti Collection | Jaipur, Rajasthan</p>
+</header>
+
+<main class="catalogue">
+    <h2>Our Marble Murti Catalogue</h2>
+    <p>Explore our collection of beautifully crafted marble murtis.</p>
+
+    <div class="products" id="products"></div>
+
+    <div class="controls">
+        <button onclick="previousPage()">Previous</button>
+        <span id="pageNumber">Page 1</span>
+        <button onclick="nextPage()">Next</button>
+    </div>
+</main>
+
+<footer>
+    <p>Contact: 8619418881</p>
+    <p>H.No. 458, Jaipur, Rajasthan, India</p>
+    <p>© Tushar Murti Art Gallery</p>
+</footer>
+
+<script>
+const products = [
+    { name: "Ganesh Marble Murti", image: "ganesh.jpg" },
+    { name: "Ram Darbar Marble Murti", image: "ram-darbar.jpg" },
+    { name: "Hanuman Marble Murti", image: "hanuman.jpg" },
+    { name: "Shiv Marble Murti", image: "shiv.jpg" },
+    { name: "Nandi Marble Murti", image: "nandi.jpg" },
+    { name: "Radha Krishna Marble Murti", image: "radha-krishna.jpg" },
+    { name: "Khatu Shyam Marble Murti", image: "khatu-shyam.jpg" },
+    { name: "Buddha Marble Murti", image: "buddha.jpg" }
+];
+
+let currentPage = 0;
+const productsPerPage = 2;
+
+function showPage() {
+    const start = currentPage * productsPerPage;
+    const visibleProducts = products.slice(start, start + productsPerPage);
+
+    document.getElementById("products").innerHTML =
+        visibleProducts.map(product => `
+            <div class="product">
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+            </div>
+        `).join("");
+
+    document.getElementById("pageNumber").textContent =
+        `Page ${currentPage + 1}`;
+}
+
+function nextPage() {
+    if (currentPage < Math.ceil(products.length / productsPerPage) - 1) {
+        currentPage++;
+        showPage();
+    }
+}
+
+function previousPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        showPage();
+    }
+}
+
+showPage();
+</script>
+
+</body>
+</html>
