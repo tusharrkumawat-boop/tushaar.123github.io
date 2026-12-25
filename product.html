@@ -153,7 +153,11 @@ footer a { color:#f5c58b; }
 <div class="products">
 
 <div class="product">
-<img src="ganesh.jpg" alt="Marble Ganesh Murti">
+<div class="product-slider">
+    <img src="ganesh.jpg" class="active" alt="Marble Ganesh Murti">
+    <img src="ganesh-2.jpg" alt="Marble Ganesh Murti">
+    <img src="ganesh-3.jpg" alt="Marble Ganesh Murti">
+</div>
 <h3>Marble Ganesh Murti</h3>
 <p class="price">₹6,500</p>
 <p>Beautifully crafted marble Lord Ganesh statue.</p>
@@ -161,7 +165,11 @@ footer a { color:#f5c58b; }
 </div>
 
 <div class="product">
-<img src="ram darbar.jpg" alt="Marble Ram Darbar">
+<div class="product-slider">
+    <img src="ram darbar.jpg" class="active" alt="Marble Ram Darbar">
+    <img src="ram-darbar-2.jpg" alt="Marble Ram Darbar">
+    <img src="ram-darbar-3.jpg" alt="Marble Ram Darbar">
+</div>
 <h3>Marble Ram Darbar</h3>
 <p class="price">₹11,500</p>
 <p>Traditional handmade marble Ram Darbar statue.</p>
@@ -222,6 +230,23 @@ footer a { color:#f5c58b; }
 </footer>
 
 <a class="whatsapp" href="https://wa.me/918619418881" target="_blank">WhatsApp Enquiry</a>
+<script>
+document.querySelectorAll(".product-slider").forEach(function(slider) {
 
+    const images = slider.querySelectorAll("img");
+    let current = 0;
+
+    setInterval(function() {
+
+        images[current].classList.remove("active");
+
+        current = (current + 1) % images.length;
+
+        images[current].classList.add("active");
+
+    }, 3000);
+
+});
+</script>
 </body>
 </html>
